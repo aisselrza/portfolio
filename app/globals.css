@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --accent: #ff5a36;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-ink-600;
+  }
+
+  html {
+    /* Lenis drives scrolling; keep native smooth off to avoid double easing. */
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink text-chalk font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Selection uses the accent, quietly. */
+  ::selection {
+    background: var(--accent);
+    color: #090909;
+  }
+
+  /* Visible, elegant focus states for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Remove default focus ring only when it is not keyboard-driven. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Lenis smooth scroll
+   ------------------------------------------------------------------------ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------------ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Standard horizontal page gutters, responsive. */
+  .container-page {
+    @apply mx-auto w-full max-w-page px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Small monospace eyebrow label used above section headings. */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-eyebrow text-ash;
+  }
+
+  /* Subtle grain-free vignette used on cover images for depth. */
+  .cover-vignette {
+    background: radial-gradient(
+      120% 120% at 50% 0%,
+      transparent 40%,
+      rgba(9, 9, 9, 0.55) 100%
+    );
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion — honour the OS preference everywhere.
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
